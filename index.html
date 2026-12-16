@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PriceLens — Indian E-Commerce Price, Coupon &amp; Bank Offer Comparator</title>
+  <meta name="description" content="PriceLens checks Amazon.in, Flipkart, Croma, Reliance Digital, and Myntra in the background while you shop—factoring in coupons and your credit card discounts automatically.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PriceLens — Never Overpay Online Again">
+  <meta property="og:description" content="Compare real prices, coupons, and bank card offers across Amazon.in, Flipkart, Croma, Reliance Digital, and Myntra locally in your browser.">
+  <meta property="og:image" content="favicon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link">
+        <img src="favicon.png" alt="PriceLens icon" class="brand-logo">
+        <span>PriceLens</span>
+      </a>
+      <button id="nav-toggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+        Menu
+      </button>
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Free vs. Pro</a>
+        <a href="#faq">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Support</a>
+        <a href="https://addons.mozilla.org/en-US/firefox/addon/pricelens/" target="_blank" rel="noopener noreferrer" class="nav-cta">Add to Firefox</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill-badge">100% Local &bull; Zero Browsing Tracking</span>
+          <h1>Never Overpay Online Again. Compare Real Prices &amp; Card Offers Instantly.</h1>
+          <p class="hero-sub">
+            PriceLens checks Amazon.in, Flipkart, Croma, Reliance Digital, and Myntra in the background while you shop—factoring in coupons and your credit card discounts automatically.
+          </p>
+          <div class="hero-ctas">
+            <a href="https://addons.mozilla.org/en-US/firefox/addon/pricelens/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Add to Firefox &mdash; It's Free
+            </a>
+            <a href="https://dodopayments.com/buy/pricelens-pro" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+              Get PriceLens Pro
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span class="soon-badge">Coming Soon to Edge &amp; Chrome</span>
+            <span>No account required &bull; Works directly inside your browser</span>
+          </div>
+        </div>
+
+        <!-- Interactive CSS/HTML UI Preview Mockup -->
+        <div class="mockup-shell" aria-label="Interactive PriceLens extension preview">
+          <div class="mockup-browser-bar">
+            <div class="mockup-dots" aria-hidden="true">
+              <span class="mockup-dot"></span>
+              <span class="mockup-dot"></span>
+              <span class="mockup-dot"></span>
+            </div>
+            <span class="mockup-url">amazon.in/dp/B0EXAMPLE123</span>
+            <span>PriceLens v1.0</span>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-product">
+              <div>
+                <div class="mockup-prod-title">OnePlus Pad Go / Wireless ANC Headphones (128GB, Wi-Fi)</div>
+                <div class="mockup-prod-sub">On-page coupon detected: ₹500 off</div>
+              </div>
+              <div class="mockup-prod-price">₹16,499</div>
+            </div>
+
+            <div id="mockup-pill" class="mockup-floating-pill">
+              <span class="mockup-pill-rupee">₹</span>
+              <span id="mockup-pill-text">Cheaper on Flipkart: ₹14,499 &mdash; Save ₹1,500</span>
+            </div>
+
+            <div class="mockup-sim-bar" role="group" aria-label="Card offer simulator">
+              <button type="button" class="sim-chip active" data-sim-mode="hdfc">10% HDFC</button>
+              <button type="button" class="sim-chip" data-sim-mode="sbi">10% SBI</button>
+              <button type="button" class="sim-chip" data-sim-mode="icici">5% ICICI / Amz</button>
+              <button type="button" class="sim-chip" data-sim-mode="none">No Card</button>
+            </div>
+
+            <table class="mockup-table">
+              <thead>
+                <tr>
+                  <th>Store</th>
+                  <th>Listed</th>
+                  <th>Coupon / Card</th>
+                  <th>Net Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Flipkart</strong></td>
+                  <td>₹15,999</td>
+                  <td id="fk-offer" class="mockup-offer-txt">10% HDFC (-₹1,500)</td>
+                  <td id="fk-net" class="mockup-best-price">₹14,499</td>
+                </tr>
+                <tr>
+                  <td><strong>Amazon.in</strong> <span class="here-tag">HERE</span></td>
+                  <td>₹16,499</td>
+                  <td id="amz-offer" class="mockup-offer-txt">₹500 Coupon</td>
+                  <td id="amz-net">₹15,999</td>
+                </tr>
+                <tr>
+                  <td><strong>Croma</strong></td>
+                  <td>₹16,990</td>
+                  <td id="croma-offer" class="mockup-offer-txt">10% HDFC (-₹1,500)</td>
+                  <td id="croma-net">₹15,490</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">How It Works</span>
+          <h2>Real checkout math in 3 effortless steps</h2>
+          <p>Stop opening 5 tabs and doing mental math on bank caps. PriceLens calculates the actual net payable amount automatically.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">1</div>
+            <h3>Shop Normally</h3>
+            <p>Open any product page on Amazon.in, Flipkart, Myntra, Croma, or Reliance Digital just like you always do.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">2</div>
+            <h3>Instant Background Check</h3>
+            <p>PriceLens silently compares live prices, active on-page coupons, and bank offers locally without opening extra tabs.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">3</div>
+            <h3>See Your Real Checkout Price</h3>
+            <p>Pick your credit or debit cards once and immediately see which store gives you the lowest net effective price.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features Grid -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Built for Indian Shoppers</span>
+          <h2>Everything that matters at checkout</h2>
+          <p>Designed around Indian e-commerce pricing quirks—bank caps, clipped coupons, variant storage sizes, and inflated MRPs.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">&#8377;</div>
+            <h3>Multi-Store Live Comparison</h3>
+            <p>Compare matching variants across Amazon.in, Flipkart, Croma, Reliance Digital, and Myntra while automatically rejecting lookalike cases and accessories.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">&#128179;</div>
+            <h3>"My Cards &amp; Wallets" Auto-Calculator</h3>
+            <p>Save your HDFC, SBI, ICICI, Axis, Kotak, Amazon Pay ICICI, Flipkart Axis, OneCard, or Amex cards once—PriceLens respects minimum spend and max caps.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">&#127991;</div>
+            <h3>Coupon &amp; Fake-MRP Detector</h3>
+            <p>Extracts clipped coupons and "Best Price" deals on the active page, and flags artificially inflated MRP markups before you buy.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">&#9878;</div>
+            <h3>Unit-Price Analyzer</h3>
+            <p>Automatically computes ₹/100g, ₹/100ml, or ₹/unit on groceries, coffee, supplements, and daily essentials so bigger packs don't fool you.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">&#128276;</div>
+            <h3>Local Watchlist &amp; Alerts</h3>
+            <p>Save items with a custom target price right from the drawer. Pro checks tracked items every 6 hours and sends desktop notifications on drops.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">&#128274;</div>
+            <h3>100% Zero-Tracking Privacy</h3>
+            <p>Zero developer backend, zero login, zero browsing history uploaded, and zero affiliate link hijacking. Everything runs locally in Firefox.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free vs Pro Comparison -->
+    <section id="pricing" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Simple Pricing</span>
+          <h2>Start Free Forever. Upgrade Only When You Want All 5 Stores.</h2>
+          <p>No subscriptions required to try PriceLens. One-time or yearly Pro licenses are fulfilled securely via Dodo Payments.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="plan-card">
+            <div class="plan-name">PriceLens Free</div>
+            <div class="plan-price">&#8377;0 <span>forever</span></div>
+            <p class="plan-desc">Essential price and coupon checks between India's two largest marketplaces.</p>
+            <ul class="plan-list">
+              <li>Live comparison across 2 stores (Amazon.in &harr; Flipkart)</li>
+              <li>Auto-applies on-page coupon discounts</li>
+              <li>Manual card offer simulator in drawer (10% HDFC, 10% SBI, 5% ICICI/Axis)</li>
+              <li>Track up to 3 products in local Watchlist</li>
+              <li>100% local privacy, zero account needed</li>
+            </ul>
+            <a href="https://addons.mozilla.org/en-US/firefox/addon/pricelens/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              Add to Firefox &mdash; Free
+            </a>
+          </div>
+
+          <div class="plan-card plan-pro">
+            <div class="plan-name">PriceLens Pro</div>
+            <div class="plan-price">&#8377;499 <span>one-time / yearly options</span></div>
+            <p class="plan-desc">Full 5-store coverage, automatic card cap math, and background price-drop alerts.</p>
+            <ul class="plan-list">
+              <li>Live comparison across all 5 stores (Amazon.in, Flipkart, Croma, Reliance Digital, Myntra)</li>
+              <li>"My Cards" Auto-Matcher ranks stores by Final Effective Price after card caps</li>
+              <li>Unlimited Price Watchlist items + 6-hour background desktop alerts</li>
+              <li>Unit-Price Analyzer (&#8377;/100g, &#8377;/100ml) &amp; Fake MRP Discount Checker</li>
+              <li>Instant key activation via Dodo Payments</li>
+            </ul>
+            <a href="https://dodopayments.com/buy/pricelens-pro" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Get PriceLens Pro
+            </a>
+          </div>
+        </div>
+
+        <div class="comparison-table-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Free (&#8377;0)</th>
+                <th>Pro (Dodo Payments)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Supported Stores Compared</td>
+                <td>2 Stores (Amazon.in &harr; Flipkart)</td>
+                <td>All 5 Stores (Amazon, Flipkart, Croma, Reliance Digital, Myntra)</td>
+              </tr>
+              <tr>
+                <td>On-Page Coupon Detection</td>
+                <td>Included</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <td>Bank &amp; Card Offer Calculation</td>
+                <td>Manual toggle in drawer</td>
+                <td>Automatic across stores using "My Cards" + offer caps</td>
+              </tr>
+              <tr>
+                <td>Price Watchlist &amp; Drop Alerts</td>
+                <td>Up to 3 items</td>
+                <td>Unlimited items + 6-hour desktop notifications</td>
+              </tr>
+              <tr>
+                <td>Unit-Price &amp; Fake-MRP Checker</td>
+                <td>&mdash;</td>
+                <td>Included</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="license-note">
+          <strong>How Pro Activation Works:</strong> After checkout via Dodo Payments, copy the license key from your email receipt, click the <strong>PriceLens</strong> icon in your browser toolbar, click <strong>Go Pro</strong>, and paste your key. Only your license key is verified over HTTPS with <code>api.dodopayments.com</code>—no personal or browsing data is ever sent.
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-1">
+              <span>Does PriceLens track my browsing history?</span>
+              <span class="faq-icon">&minus;</span>
+            </button>
+            <div id="faq-1" class="faq-answer">
+              No. PriceLens is built with a zero-backend architecture. It never logs, collects, or uploads your browsing history, search queries, or personal details. All comparisons happen directly between your browser and the supported merchant sites, and your saved cards and watchlist stay inside local browser storage.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-2">
+              <span>Which stores are supported?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div id="faq-2" class="faq-answer" hidden>
+              PriceLens Free compares live prices between <strong>Amazon.in</strong> and <strong>Flipkart</strong>. PriceLens Pro compares all 5 supported Indian stores: <strong>Amazon.in</strong>, <strong>Flipkart</strong>, <strong>Croma</strong>, <strong>Reliance Digital</strong>, and <strong>Myntra</strong>.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-3">
+              <span>How do I activate my Pro license?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div id="faq-3" class="faq-answer" hidden>
+              After purchasing via Dodo Payments, check your email receipt for your license key. Open the PriceLens popup from your browser toolbar, click <strong>Go Pro</strong> (or <strong>Activate License</strong>), paste the key, and click <strong>Activate License</strong>.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-4">
+              <span>Can I transfer my Pro license to a new browser or laptop?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div id="faq-4" class="faq-answer" hidden>
+              Yes! Simply click <strong>Remove License from Device</strong> inside the PriceLens Pro modal on your old browser (if you still have access to it), then enter your license key on your new browser or laptop. If you lose access to an old machine, email <a href="mailto:i.soorajmr@gmail.com">i.soorajmr@gmail.com</a> and we will reset it for you.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-5">
+              <span>How do I request support or a refund?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div id="faq-5" class="faq-answer" hidden>
+              Visit our <a href="support.html">Support Page</a> or email <a href="mailto:i.soorajmr@gmail.com">i.soorajmr@gmail.com</a> with your order reference or issue details. We respond within 24&ndash;48 hours.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="footer-copy">
+        &copy; 2026 PriceLens. Built for Indian online shoppers.
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support &amp; Contact</a>
+        <a href="mailto:i.soorajmr@gmail.com">i.soorajmr@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

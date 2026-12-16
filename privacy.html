@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy &mdash; PriceLens</title>
+  <meta name="description" content="PriceLens Privacy Policy: Zero data collection, local-first price comparisons, and Dodo Payments license verification details.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PriceLens Privacy Policy">
+  <meta property="og:description" content="PriceLens collects zero personal or browsing data. Everything runs locally in your browser.">
+  <meta property="og:image" content="favicon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link">
+        <img src="favicon.png" alt="PriceLens icon" class="brand-logo">
+        <span>PriceLens</span>
+      </a>
+      <button id="nav-toggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+        Menu
+      </button>
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#pricing">Free vs. Pro</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="privacy.html" class="active">Privacy</a>
+        <a href="support.html">Support</a>
+        <a href="https://addons.mozilla.org/en-US/firefox/addon/pricelens/" target="_blank" rel="noopener noreferrer" class="nav-cta">Add to Firefox</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="pill-badge">Effective Date: December 2026</span>
+        <h1>PriceLens Privacy Policy</h1>
+        <p>Built with a strict zero-data-collection, local-first architecture for Mozilla Firefox Add-ons (AMO) and Microsoft Edge Add-ons.</p>
+      </div>
+    </section>
+
+    <section class="doc-wrap">
+      <div class="container">
+        <article class="doc-card">
+          <div class="notice-box">
+            Summary: PriceLens does NOT collect, store, sell, or transmit your browsing history, personal identity, or shopping activity to any developer server.
+          </div>
+
+          <h2>1. Zero Data Collection &amp; Local-First Architecture</h2>
+          <p>
+            PriceLens (<code>pricelens@soorajmr.dev</code>) operates entirely inside your web browser with no developer-hosted backend, analytics scripts, telemetry endpoints, or user accounts. We do not collect, log, or have access to:
+          </p>
+          <ul>
+            <li>Your browsing history or visited URLs</li>
+            <li>Your search queries, shopping cart items, or purchase history</li>
+            <li>Your name, IP address, device identifiers, or credit/debit card numbers</li>
+          </ul>
+          <p>
+            When you select banks or cards in the <strong>My Cards &amp; Wallets</strong> popup (such as HDFC, SBI, ICICI, Axis, or Kotak), only the generic card category IDs are stored locally on your device—never actual card numbers, CVVs, or financial credentials.
+          </p>
+
+          <h2>2. How Price Comparisons &amp; Local Storage Work</h2>
+          <p>
+            When you open a product detail page on a supported store, PriceLens extracts the product title and visible offer details locally on your page and fetches public search pages directly from your browser to the supported Indian e-commerce stores:
+          </p>
+          <ul>
+            <li><code>amazon.in</code></li>
+            <li><code>flipkart.com</code></li>
+            <li><code>croma.com</code></li>
+            <li><code>reliancedigital.in</code></li>
+            <li><code>myntra.com</code></li>
+          </ul>
+          <p>
+            Those requests are sent directly from your browser with cookies/credentials omitted (<code>credentials: "omit"</code>) and do not pass through any PriceLens proxy server. Cached comparisons (6-hour TTL), selected card preferences, Price Watchlist items, and optional Pro activation status remain strictly inside local browser storage (<code>storage.local</code>).
+          </p>
+
+          <h2>3. Payments &amp; License Verification</h2>
+          <p>
+            Pro licenses are sold and processed securely by <strong>Dodo Payments</strong> acting as our Merchant of Record. PriceLens never handles or stores your payment card details.
+          </p>
+          <p>
+            When you paste a license key into the PriceLens extension popup and click <strong>Activate License</strong>, only the license key string you entered is sent via HTTPS to <code>https://api.dodopayments.com/licenses/validate</code> to verify activation status. No browsing history, product URLs, or personal profile fields are transmitted with this request.
+          </p>
+
+          <h2>4. No Affiliate Hijacking &amp; No Ads</h2>
+          <p>
+            PriceLens does not inject advertisements into web pages, does not track conversions, and never silently rewrites URLs or injects affiliate cookies. Store links inside the comparison drawer point directly to the merchant's public page and open only when clicked by you.
+          </p>
+
+          <h2>5. Permissions Disclosure</h2>
+          <ul>
+            <li><strong>Storage:</strong> Saves your card selections, watchlist items, 6-hour comparison cache, and Pro license status locally.</li>
+            <li><strong>Alarms &amp; Notifications (Pro):</strong> Runs periodic 6-hour background price checks on items you explicitly added to your Watchlist and displays a local desktop alert when a target price is reached.</li>
+            <li><strong>Host Permissions:</strong> Restricted strictly to the 5 supported store domains and <code>https://api.dodopayments.com/*</code>.</li>
+          </ul>
+
+          <h2>6. Contact for Privacy Inquiries</h2>
+          <p>
+            If you have any questions about this Privacy Policy or how PriceLens handles data, please contact us directly at
+            <a href="mailto:i.soorajmr@gmail.com">i.soorajmr@gmail.com</a>.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="footer-copy">
+        &copy; 2026 PriceLens. Zero-tracking local privacy.
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support &amp; Contact</a>
+        <a href="mailto:i.soorajmr@gmail.com">i.soorajmr@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

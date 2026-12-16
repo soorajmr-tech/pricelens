@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support &amp; License Help &mdash; PriceLens</title>
+  <meta name="description" content="Get help with PriceLens browser extension, Pro license recovery, bug reports, store layout updates, and refund requests.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PriceLens Support &amp; License Help">
+  <meta property="og:description" content="Contact PriceLens support, recover your Dodo Payments license key, or troubleshoot price comparisons.">
+  <meta property="og:image" content="favicon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link">
+        <img src="favicon.png" alt="PriceLens icon" class="brand-logo">
+        <span>PriceLens</span>
+      </a>
+      <button id="nav-toggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+        Menu
+      </button>
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#pricing">Free vs. Pro</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html" class="active">Support</a>
+        <a href="https://addons.mozilla.org/en-US/firefox/addon/pricelens/" target="_blank" rel="noopener noreferrer" class="nav-cta">Add to Firefox</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="pill-badge">Support &amp; License Help</span>
+        <h1>How Can We Help?</h1>
+        <p>Direct developer support for PriceLens extension users, Dodo Payments Pro license activation, store layout reports, and refund requests.</p>
+      </div>
+    </section>
+
+    <section class="doc-wrap">
+      <div class="container">
+        <div class="support-grid">
+          <!-- Direct Support Email Card -->
+          <div class="doc-card">
+            <h2>Direct Support Email</h2>
+            <p>
+              Reach out directly for bug reports, Pro license recovery, store requests, or refunds. Expected response time: <strong>within 24&ndash;48 hours</strong>.
+            </p>
+            <div class="email-box">
+              <span class="email-code">i.soorajmr@gmail.com</span>
+              <button id="copy-email-btn" type="button" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem;">
+                Copy Email
+              </button>
+              <span id="copy-email-status" class="copy-status" aria-live="polite"></span>
+            </div>
+            <a href="mailto:i.soorajmr@gmail.com?subject=PriceLens%20Support" class="btn btn-primary">
+              Email Support Now
+            </a>
+
+            <h2>Pro License Recovery &amp; Activation</h2>
+            <ol style="padding-left: 20px; margin: 10px 0 0;">
+              <li>Search your email inbox for your <strong>Dodo Payments</strong> receipt (subject typically includes "PriceLens Pro" or "License Key").</li>
+              <li>Copy the license key from the receipt.</li>
+              <li>Click the <strong>PriceLens</strong> icon in your browser toolbar and select <strong>Go Pro</strong>.</li>
+              <li>Paste your license key and click <strong>Activate License</strong>.</li>
+            </ol>
+            <p style="margin-top: 10px;">
+              Lost your receipt email? Send us the email address used at checkout and we will resend your key promptly.
+            </p>
+          </div>
+
+          <!-- Static Support Request Helper Form -->
+          <div class="doc-card">
+            <h2>Send a Support Request</h2>
+            <p>Fill out the quick details below to open a pre-formatted support email in your mail app.</p>
+
+            <form id="support-form">
+              <div class="form-group">
+                <label for="issue-type">Issue Type</label>
+                <select id="issue-type" class="form-control">
+                  <option value="Bug Report">Bug Report</option>
+                  <option value="Pro License Issue">Pro License Issue</option>
+                  <option value="Store Request">Store Request</option>
+                  <option value="Refund Request">Refund Request</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="browser-name">Browser &amp; Version</label>
+                <select id="browser-name" class="form-control">
+                  <option value="Firefox">Mozilla Firefox</option>
+                  <option value="Microsoft Edge">Microsoft Edge</option>
+                  <option value="Chrome">Google Chrome</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="issue-details">Details (Store URL, Product Name, or Order Reference)</label>
+                <textarea id="issue-details" rows="5" class="form-control" placeholder="Describe what happened, or share the product URL where prices didn't match..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-dark">Open Pre-Filled Email</button>
+              <p id="support-form-status" class="copy-status" style="margin-top: 10px;" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Troubleshooting Checklist -->
+        <article class="doc-card">
+          <h2>Troubleshooting Checklist</h2>
+          <ul>
+            <li>
+              <strong>Price looks slightly outdated?</strong> PriceLens caches competitor comparisons locally for 6 hours to keep your browsing fast and avoid extra requests. Reopen the page after 6 hours or verify the merchant link directly via <strong>View Deal &#8599;</strong>.
+            </li>
+            <li>
+              <strong>Pill did not appear on a store page?</strong> Confirm you are on an individual product detail page (e.g., <code>amazon.in/dp/...</code>, <code>flipkart.com/.../p/...</code>, <code>croma.com/.../p/...</code>, <code>reliancedigital.in/.../p/...</code>, or <code>myntra.com/.../buy</code>) rather than a category or search listing page.
+            </li>
+            <li>
+              <strong>Store layout changed?</strong> E-commerce sites occasionally update their HTML class names. Email us the product URL via the form above and we will release a parser update quickly.
+            </li>
+            <li>
+              <strong>Moving Pro to a new laptop?</strong> Open the PriceLens popup on your old browser, click <strong>Pro Active &rarr; Remove License from Device</strong>, and activate on your new device.
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="footer-copy">
+        &copy; 2026 PriceLens. Direct support: i.soorajmr@gmail.com
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support &amp; Contact</a>
+        <a href="mailto:i.soorajmr@gmail.com">i.soorajmr@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
